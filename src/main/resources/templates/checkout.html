@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Checkout</title>
+</head>
+<body>
+<h2>Order Summary</h2>
+
+<p>Total Amount: ₹<span th:text="${total}"></span></p>
+
+<form th:action="@{/order/confirm}" method="post">
+  <button type="submit">Confirm Order</button>
+</form>
+</body>
+</html>
