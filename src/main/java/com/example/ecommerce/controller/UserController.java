@@ -22,10 +22,10 @@ public class UserController {
         return "user-dashboard";
     }
 
-    @GetMapping("/cart")
-    public String cartPage() {
-        return "cart";
-    }
+//    @GetMapping("/cart")
+//    public String cartPage() {
+//        return "cart";
+//    }
 
     @GetMapping("/checkout")
     public String checkoutPage() {

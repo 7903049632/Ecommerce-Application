@@ -1,20 +1,89 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-  <title>Product List</title>
+  <title>All Products</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        background: #f4f4f9;
+    }
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 25px;
+        justify-items: center;
+    }
+    .product-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        padding: 20px;
+        text-align: center;
+        transition: transform 0.2s;
+    }
+    .product-card:hover {
+        transform: scale(1.03);
+    }
+    img {
+        width: 200px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+    .price {
+        font-weight: bold;
+        color: #008000;
+        margin: 10px 0;
+    }
+    button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #0056b3;
+    }
+    .cart-link {
+        display: block;
+        margin-top: 30px;
+        text-align: center;
+        font-weight: bold;
+    }
+  </style>
 </head>
 <body>
-<h2>All Products</h2>
 
-<div th:each="product : ${products}">
-  <h3 th:text="${product.name}"></h3>
-  <p>Price: ₹<span th:text="${product.price}"></span></p>
-  <form th:action="@{/cart/add}" method="post">
-    <input type="hidden" name="productId" th:value="${product.id}">
-    <button type="submit">Add to Cart</button>
-  </form>
+<h2>🛍️ All Products</h2>
+
+<div class="product-grid">
+  <div class="product-card" th:each="product : ${products}">
+    <!-- Product Image -->
+    <img th:src="${product.imageUrl}" alt="Product Image">
+
+    <!-- Product Name -->
+    <h3 th:text="${product.name}"></h3>
+
+    <!-- Product Price -->
+    <p class="price">₹<span th:text="${product.price}"></span></p>
+
+    <!-- Add to Cart Button -->
+    <form th:action="@{/cart/add}" method="post">
+      <input type="hidden" name="productId" th:value="${product.id}">
+      <button type="submit">Add to Cart</button>
+    </form>
+  </div>
 </div>
 
-<a th:href="@{/cart}">Go to Cart</a>
+<a class="cart-link" th:href="@{/cart}">🛒 Go to Cart</a>
+
 </body>
 </html>
